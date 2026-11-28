@@ -23,10 +23,10 @@ const float SENSIBILIDADE_Y = 180.0;
 const int ZONA_MORTA = 2;
 
 // Calibração adaptativa
-const int   TAM_JANELA    = 40; // amostras por janela (40 x 12 ms = ~0,5 s)
-const int   LIMITE_PARADO = 60; // variação máxima na janela p/ considerar "parado"
+const int   TAM_JANELA    = 50; // amostras por janela (40 x 12 ms = ~0,5 s)
+const int   LIMITE_PARADO = 25; // variação máxima na janela p/ considerar "parado"
 const int   OFFSET_MAX    = 3000; // ignora janelas com média absurda
-const float SUAVIZACAO    = 0.3; // quão rápido o offset acompanha depois do 1º ajuste
+const float SUAVIZACAO    = 0.15; // quão rápido o offset acompanha depois do 1º ajuste
 
 // 3. AJUSTES DOS GESTOS OCULARES (MS)
 
