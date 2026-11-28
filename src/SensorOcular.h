@@ -7,7 +7,9 @@ enum GestoOcular {
   GESTO_CLIQUE_ESQUERDO,
   GESTO_DUPLO_CLIQUE,
   GESTO_CLIQUE_DIREITO,
-  GESTO_CENTRALIZAR
+  GESTO_CENTRALIZAR,
+  GESTO_INICIAR_ARRASTO,
+  GESTO_SOLTAR_ARRASTO
 };
 
 // pinos analógicos dos sensores IR(analogico mesmo pq o digital é so 0 ou 1, fica mais complicado difereqenciar os comandos)

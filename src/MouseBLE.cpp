@@ -2,16 +2,36 @@
 #include "config.h"
 #include <BleMouse.h>
 
-
 BleMouse bleMouse("Polaris Air Mouse", "Espressif", 100);
 
-
-// FUNÇÕES DE CONTROLE DE PAUSA DO MOUSE BLE
-
 static bool pausado = false;
+static bool segurandoEsquerdo = false;
+
+void iniciarArrastoEsquerdo() {
+  if (!segurandoEsquerdo && bleMouse.isConnected()) {
+    bleMouse.press(MOUSE_LEFT);
+    segurandoEsquerdo = true;
+    Serial.println("[BLE] -> Botao Esquerdo PRESSIONADO (arrasto)");
+  }
+}
+
+void soltarArrastoEsquerdo() {
+  if (segurandoEsquerdo) {
+    bleMouse.release(MOUSE_LEFT);
+    segurandoEsquerdo = false;
+    Serial.println("[BLE] -> Botao Esquerdo SOLTO");
+  }
+}
+
+bool arrastandoEsquerdo() {
+  return segurandoEsquerdo;
+}
 
 void alternarPausaMouse() {
   pausado = !pausado;
+  if (pausado) {
+    soltarArrastoEsquerdo();
+  }
   Serial.printf("[BLE] Movimento do cursor: %s\n", pausado ? "PAUSADO" : "ATIVO");
 }
 
@@ -19,15 +39,16 @@ bool mousePausado() {
   return pausado;
 }
 
-
-// FUNÇÕES PÚBLICAS DE INTERAÇÃO COM O MOUSE BLE
-
 void iniciarMouseBLE() {
   bleMouse.begin();
   Serial.println("[BLE] Bluetooth ativo! Aguardando conexão...");
 }
 
 bool mouseConectado() {
+  if (!bleMouse.isConnected() && segurandoEsquerdo) {
+    bleMouse.release(MOUSE_LEFT);
+    segurandoEsquerdo = false;
+  }
   return bleMouse.isConnected();
 }
 
@@ -56,9 +77,18 @@ void executarGestoMouse(GestoOcular gesto) {
       Serial.println("[BLE] -> Clique Direito");
       break;
 
-    case GESTO_CENTRALIZAR:
-        alternarPausaMouse();
+    case GESTO_INICIAR_ARRASTO:
+      iniciarArrastoEsquerdo();
       break;
+
+    case GESTO_SOLTAR_ARRASTO:
+      soltarArrastoEsquerdo();
+      break;
+
+    case GESTO_CENTRALIZAR:
+      alternarPausaMouse();
+      break;
+
     case GESTO_NENHUM:
     default:
       break;

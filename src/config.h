@@ -34,6 +34,7 @@ const int LIMIAR_IR = 1900;
 
 const unsigned long TEMPO_PISCADA_CURTA_MIN = 120;
 const unsigned long TEMPO_PISCADA_CURTA_MAX = 1500;
+const unsigned long TEMPO_ARRASTO_MIN       = 550;
 const unsigned long TEMPO_PISCADA_LONGA_MIN = 800;  // Ex: clique direito
 const unsigned long TEMPO_DOIS_OLHOS_MIN    = 600;  // Ex: centralizar cursor
 

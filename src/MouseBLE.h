@@ -17,3 +17,8 @@ void executarGestoMouse(GestoOcular gesto);
 //estados para caso o angulo da cabeça ja esteja no limite, comos e fosse um *levantar mouse*
 void alternarPausaMouse();
 bool mousePausado();
+
+// Funções para arrasto com o clique esquerdo
+void iniciarArrastoEsquerdo();
+void soltarArrastoEsquerdo();
+bool arrastandoEsquerdo();
